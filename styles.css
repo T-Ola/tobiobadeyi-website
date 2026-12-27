@@ -11,7 +11,8 @@ h1,h2,h3{font-family:Outfit,Poppins,system-ui,sans-serif;font-weight:500;letter-
 a{color:inherit}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .nb{white-space:nowrap}
-.logo{display:inline-block;padding:9px 14px;background:#fff;color:#111;font:600 20px/1.2 Outfit,Poppins,sans-serif;letter-spacing:-.01em;text-decoration:none}
+.logo{display:inline-block}
+.logo img{height:48px;width:auto}
 .button{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border:2px solid var(--accent);border-radius:5px;background:var(--accent);color:#07190e;font:700 17px/1.25 Poppins,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
 .button:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .button.outline{display:inline-flex;background:none;color:var(--accent);border-radius:10px}
