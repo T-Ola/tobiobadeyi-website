@@ -1,32 +1,34 @@
-// Email signup. Paste the form's POST URL from your email platform between the
-// quotes (Kit, Mailchimp, Beehiiv...). The address is sent as the field named below.
-const SIGNUP_ENDPOINT = "";
-const SIGNUP_FIELD = "email_address";
+// Email signup. Posts to the "Newsletter site" form in Kit (form 10387782).
+const SIGNUP_ENDPOINT = "https://app.kit.com/forms/10387782/subscriptions";
 
 const form = document.getElementById("signup");
 const statusLine = document.getElementById("signup-status");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!SIGNUP_ENDPOINT) {
-    statusLine.textContent =
-      "Email signup isn't open yet, so your address wasn't saved. Connect with me on LinkedIn for now.";
-    return;
-  }
   const button = form.querySelector("button");
   button.disabled = true;
   statusLine.textContent = "Signing you up...";
   try {
     const body = new FormData();
-    body.append(SIGNUP_FIELD, form.elements.email.value.trim());
+    body.append("email_address", form.elements.email.value.trim());
     const response = await fetch(SIGNUP_ENDPOINT, {
       method: "POST",
       body,
       headers: { Accept: "application/json" },
     });
     if (!response.ok) throw new Error(`Signup failed: ${response.status}`);
+    const result = await response.json();
+    // Kit sends signups it isn't sure about to a page that checks they're human.
+    if (result.status === "quarantined" && /^https:\/\//.test(result.url)) {
+      window.location.assign(result.url);
+      return;
+    }
+    // Kit can reject a signup and still answer 200.
+    if (result.status !== "success") throw new Error(`Signup failed: ${result.status}`);
     form.reset();
-    statusLine.textContent = "You're in. Check your inbox.";
+    statusLine.textContent =
+      "Thanks for signing up. If you get a confirmation email, click the link in it to finish.";
   } catch (error) {
     console.error(error);
     statusLine.textContent = "That didn't go through. Please try again in a minute.";
